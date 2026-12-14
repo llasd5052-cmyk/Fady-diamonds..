@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>FADY DIAMOND V16</title>
+<style>
+:root{--gold:#f5b52b;--bg:#080808;--panel:#11110f;--line:#302e29;--muted:#aaa69d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f3eb;font-family:Tahoma,Arial,sans-serif}
+header{position:relative;padding:22px 72px;text-align:center;border-bottom:1px solid #29251c;background:#0d0d0c}
+.settingsBtn{position:absolute;top:13px;left:12px;border-radius:50%;width:48px;height:48px;padding:0;font-size:22px;background:#171613;color:var(--gold);border:1px solid #5b4a2b}
+#devPanel{position:fixed;inset:0;z-index:1000;margin:0;padding:22px 16px 40px;border:0;border-radius:0;background:#080808f7;overflow-y:auto;scroll-margin-top:0}
+#devPanel .settingsInner{max-width:760px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px}
+.settingsTop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.logo{font-weight:900;color:var(--gold);font-size:28px}.sub{color:#aaa;margin-top:6px;font-size:13px}
+main{max-width:900px;margin:auto;padding:16px}
+h2,h3{color:var(--gold)}h2{font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.game{background:#141414;border:1px solid #35312a;border-radius:15px;overflow:hidden;color:#fff;padding:0;text-align:right;cursor:pointer}
+.game img{width:100%;height:105px;object-fit:cover;display:block;background:#222}
+.game b{display:block;padding:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:17px;margin:16px 0}
+.hidden{display:none!important}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+زر {الحدود: 1 بكسل صلب #5b4a2b؛ نصف قطر الحدود: 12 بكسل؛ الحشو: 12 بكسل 15 بكسل؛ الخلفية: #191713؛ اللون: #f8e6bd؛ وزن الخط: عريض؛ المؤشر: مؤشر}
+button.active,.primary{background:var(--gold);color:#17120a;border-color:var(--gold)}
+input,select{width:100%;padding:15px;margin:8px 0 14px;border:1px solid #38352f;border-radius:17px;background:#0c0c0b;color:white;font:inherit}
+label{display:block;color:var(--gold);font-weight:bold;margin-top:12px}
+.muted{color:var(--muted);font-size:13px;line-height:1.8}
+.product{border:1px solid #34312c;border-radius:14px;padding:13px;margin:10px 0;background:#171715}
+.price{color:var(--gold);font-size:18px;font-weight:bold;margin:8px 0}
+.notice{padding:12px;border-radius:12px;background:#292112;color:#f7d994;font-size:13px;line-height:1.8}
+.sticky{position:sticky;bottom:0;background:#10100ff2;border-top:1px solid #34312c;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px -16px -16px}
+footer{text-align:center;color:#777;padding:24px;font-size:12px}
+</style></head>
+<body>
+<header><button class="settingsBtn" aria-label="ط¥ط¹ط¯ط§ط¯ط§طھ ط§ظ„ظ…ط·ظˆط±" title="ط¥ط¹ط¯ط§ط¯ط§طھ ط§ظظ„ظ…ط·ظˆط±" onclick="toggleDev()">âڑ™</button><div class="logo">FADY DIAMOND V16</div><div class="sub">ط´طظ† ط§ظ„ط £ظ„ط¹ط§ط¨ ط¨ط³ظ‡ظˆظ„ط© ظˆط £ظ…ط§ظ†</div></header>
+<main>
+<div class="notice">ظ†ط³ط®ط© طھط¬ط±ظٹط¨ظٹط©. ظ„ط§ طھط¯ط®ظ„ ظƒظ„ظ…ط© ظ…ط±ظˆط± Google ط £ظˆ فيسبوك ط £ظˆ ظƒظ„ظ…ط© ظ…ط±ظˆط± ط§ظ„ظ„ط¹ط¨ط© ط £ظˆ ط±ظ…ط² طھطظ‚ظ‚.ط®ظٹط§ط± ط§ظ‹ط´طظ† ط¨ط§ظ‹طط³ط§ط¨ ظ‡ظ†ط§ ظ‹ط§ ظٹط¬ظ…ط¹ ظƒظ‹ظ…ط§طھ ظ…ط±ظˆط±ط› ط§ط³طھط®ط¯ظ… ظپظ‚ط· ط·ط±ظٹظ‚ط© طھط³ط¬ظٹظ‹ ط¯ط®ظˆظ‹ ط±ط³ظ…ظٹط© ظˆط ظ…ظ†ط© ظط¯ظ‰ ظ…ط²ظˆط¯ ط§ظ„ط®ط¯ظ…ط©.</div>
+<h2>ط§ط®طھط§ط± ط§ظ„ظ„ط¹ط¨ط©</h2><div class="grid" id="games"></div>
+
+<section id="gamePanel" class="panel hidden">
+ <h2 id="gameName"></h2>
+ <p class="muted">ط´طظ† ط³ط±ظٹط¹ â€¢ ط§ط®طھط± ط§ظ„ظ‚ط³ظ… ط«ظ… ط·ط±ظٹظ‚ط© ط§ظ„ط´طظ† ط§ظ„ظ…ظ†ط§ط³ط¨ط©.</p>
+ <div class="row" id="cats"></div>
+ <hr style="border-color:#302e29;margin:18px 0">
+ <h3>ط·ط±ظٹظ‚ط© ط§ظ„ط´طظ†</h3>
+ <div class="row"><button id="idBtn" class="active" onclick="setMethod('id')">ط´طظ† ط¨ط§ظ„ظ€ ID</button><button id="accountBtn" onclick="setMethod('account')">ط´طظ† ط¨ط§ظ„ط³ط§ط¨</button></div>
+ <div id="methodHelp" class="notice">ط§ظƒطھط¨ معرف اللاعب ظپظ‚ط·. ظظ† ظ†ط·ظ‹ط¨ ظƒظ‹ظ…ط© ظ…ط±ظˆط±.</div>
+ <div id="products"></div>
+</section>
+
+<section class="panel" id="checkout">
+ <h2>ط¥طھظ…ط§ظ… ط§ظ„ط·ظ„ط¨</h2><div id="chosen" class="muted">ط§ط®طھط§ط± ط¨ط§ظ‚ط© ظ…ظ† ط§ظ„ظ…ظ†طھط¬ط§طھ ط £ظˆظ„ظ‹ط§.</div>
+ <div id="idFields"><label>معرف اللاعب</label><input id="playerId" inputmode="numeric" placeholder="ط£ط±ظ‚ط§ظ… ظپظ‚ط·"></div>
+ <div id="accountSafe" class="hidden">
+  <label>ط§ظ„ط¨ط±ظٹط¯ ط§ظ„ط¥ظ„ظƒطھط±ظˆظ†ظٹ</label><input type="email" placeholder="example@email.com" disabled>
+  <label>ظوظظ...ط© ط§ظظظ...ط±ظوظ±</label><input type="password" placeholder="••••••••••••••••••••" disabled>
+  <div class="notice">ط¹ط±ط¶ طھظˆط¶ظٹطظٹ ظپظ‚ط·: ط§ظ„ط®ط§ظ†طھط§ظ† ط؛ظٹط± ظ‚ط§ط¨ظ„طھظٹظ† ظ„ظ„ظƒطھط§ط¨ط© ظˆظ„ط§ طھط¬ظ…ط¹ط§ظ† ط £ظˆ طھطظپط¸ط§ظ† ط £ظٹ ط¨ظٹط§ظ†ط§طھ ظ„ط§ طھط¯ط®ظ„ ظ…ط© ظ…ط±ظˆط±. ط³ط§ط¨ظٹظظپظٹ ظ…طھط¬ط± طھط¬ط±ظٹط¨ظٹط› طھط³ط¬ظٹظ„ ط§ظ„ط¯ط®ظˆظ„ ط§ظ„طظ‚ظٹظ‚ظٹ ظٹظƒظˆظ† ط¹ط¨ط± ط§ظ„طμظپطط© ط§ظ„ط±ط³ظ…ظٹط© ظ„ظ„ط¹ط¨ط© ط £ظˆ ظ…ط²ظˆط¯ ط§ظ„ط®ط¯ظ…ط©.</div>
+ </div>
+ <label>ط±ظ‚ظ… ظˆط§طھط³ط§ط¨ ظ„ظ„طھظˆط§ط¨ظ„</label><input id="phone" value="01207132451" inputmode="tel">
+ <div class="panel" style="margin:14px 0;background:#17140e">
+  <h3>âگ ظ…طظپط¸ط© ظ†ظ‚ط§ط· فادي</h3>
+  <p class="muted">ط§ظƒطھط¨ ط±ظ‚ظ… ظˆط§طھط³ط§ط¨ ط§ظ„ظ…ط³ط¬ظ„ ظ„ظ…ط¹ط±ظپط© ط±طظٹط¯ظƒ ظˆط§ط³طھط¨ط¯ط§ظ„ ط§ظ„ظ†ظ‚ط§ط· ط¨ط®طμظ….</p>
+  <label>ط±ظ‚ظ… ظˆط§طھط³ط§ط¨ طط³ط§ط¨ ط§ظ„ظ†ظ‚ط§ط·</label><input id="loyaltyPhone" inputmode="tel" placeholder="01xxxxxxxxx">
+  <button onclick="checkPoints()">ط¹ط±ط¶ ط±طµظٹط¯ ط§ظ„ظ†ظ‚ط§ط·</button>
+  <div id="pointsBalance" class="muted">ط±طµظٹط¯ظƒ: â€” ظ†ظ‚ط·ط©</div>
+  <button id="redeemBtn" onclick="redeemPoints()" class="hidden">ط§ط³طھط®ط¯ظ… ط§ظ„ظ†ظ‚ط§ط· ظƒط®طμظ…</button>
+  <div id="pointsMsg" class="muted"></div>
+ </div>
+ <label>ظƒظˆط¯ ط§ظ„ط®طμظ… (ط§ط®طھظٹط§ط±ظٹ)</label><input id="couponInput" placeholder="ط§ظƒطھط¨ ظƒظˆط¯ ط§ظ„ط®طμظ…">
+ <button onclick="applyCoupon()">طھط·ط¨ظٹظ‚</button><div id="couponMsg" class="muted"></div>
+ <label>ط¥ط«ط¨ط§طھ ط§ظ„ط¯ظپط¹ (طµظˆط±ط© ط§ط®طھظٹط§ط±ظٹط© ظ„ظ„ط¹ط±ط¶ ط§ظ„طھط¬ط±ظٹط¨ظٹ))</label><input type="file" id="proof" accept="image/*">
+ <div class="sticky"><div><span class="muted">ط§ظ„ط¥ط¬ظ…ط§ظ„ظٹ</span><div class="price" id="total">0 ط¬ظ†ظٹظ‡</div></div><button class="primary" onclick="placeOrder()">طھط£ظƒظٹط¯ ط§ظ„ط·ظ„ط¨ ط§ظ„طھط¬ط±ظٹط¨ظٹ</button></div>
+ <p id="orderMsg" class="muted"></p>
+</section>
+
+<section class="hidden" id="devPanel">
+ <div class="settingsInner">
+ <div class="settingsTop"><h2>ط¥ط¹ط¯ط§ط¯ط§طھ ط§ظ„ظ…طھط¬ط±</h2><button class="secondary" onclick="toggleDev()">ط¥ط;ظ„ط§ظ‚ ✓•</button></div>
+ <p class="muted">ط¥ط¹ط¯ط§ط¯ط§طھ ط§ظ„ظ…ظ†طھط¬ط§طھ ظˆط £ظƒظˆط§ط¯ ط§ظ„ط®ط§ط… ظˆط¨ط±ظ†ط§ظ…ط¬ ظ†ظ‚ط§ط· ط§ظ„ط§ط، ظˆط¥ط¯ط§ط±ط© ط§ظ‹ظ…طھط¬ط± ط§ظ‹طھط¬ط±ظٹط¨ظٹط©.</p>
+ <div class="notice">طھظ†ط¨ظٹظ‡: ط±طμظٹط¯ ط§ظ„ظ†ظ‚ط§ط· ظ…طظپظˆط¸ ظ…طظ„ظٹظ‹ط§ ط¹ظ„ظ‰ ظ†ظپط³ ط§ظ„ظ…طھطμظپط ظپظ‚ط·طŒ ظˆظ„ظٹط³ ظپظٹ ظ‚ط§ط¹ط¯ط© ط¨ظٹط§ظ†ط§طھ ظ…ط´طھط±ظƒط©. ط¹ظ„ظٹظ‡ ظپظٹ ظ…طھط¬ط± طظ‚ظٹظ‚ظٹ ظ‚ط¨ظ„ ط±ط¨ط· ط§ظ„ظ…ظˆظ‚ط¹ ط¨ط®ط§ط¯ظ… ظˆظ‚ط§ط¹ط¯ط© ط¨ظٹط§ظ†ط§طھ ظˆطھط³ط¬ظٹظ„ ط¯ط®ظˆظ„ ظ…ظˆط«ظˆظ‚.</div><p class="muted">ظƒظ„ظ…ط© ظ…ط±ظˆط± ط§ظ„ط¹ط±ط¶: 114477. ظ‡ط°ظ‡ طظ…ط§ظٹط© ط´ظٹط© ظ…طظ„ظٹط© ظˆظ„ظٹط³طھ ظ…ظ†ط§ط³ط¨ط© ظ„ظ…طھط¬ط± طظ‚ظٹظ‚ظٹ.</p>
+ <label>ظƒظ‹ظ…ط© ط§ظ‹ظ…ط±ظˆط±</label><input id="adminPass" type="password"><button onclick="login()">ط¯ط®ظˆظ„</button>
+ <div id="admin" class="hidden">
+  <h3>ط¥ط¶ط§ظپط© ط¨ط§ظ‚ط©</h3>
+  <label>ط§ظ„ظ„ط¹ط¨ط©</label><select id="aGame"></select>
+  <label>ط§ظ„ظ‚ط³ظ…</label><select id="aCat"><option>ط¬ظˆط§ظ‡ط±</option><option>ط¹ط¶ظˆظٹط§طھ</option><option>ط¯ط±ظˆط¨ط§طھ</option><option>ط¨ط§ظ‚ط§طھ</option></select>
+  <label>ط·ط±ظٹظ‚ط© ط§ظ„ط´طظ†</label><select id="aMethod"><option value="id">ط¨ط§ظ„ظ€ ID</option><option value="account">ط¨ط§ظ„ط³ط§ط¨ (ط¨ط¯ظˆظ† ط¬ظ…ط¹ ظƒظ„ظ…ط© ظ…ط±ظˆط±)</option></select>
+  <label>ط§ط³ظ… ط§ظ„ط¨ط§ظ‚ط©</label><input id="aName" placeholder="ظ…ط«ط§ظ„: 100 ط¬ظˆظ‡ط±ط©">
+  <label>ط§ظ„ط³ط¹ط± ط¨ط§ظ„ط¬ظ†ظٹظ‡</label><input id="aPrice" type="number" min="1">
+  <button class="primary" onclick="addProduct()">ط¥ط¶ط§ظپط© ط§ظ„ط¨ط§ظ‚ط©</button>
+  <h3>ط¥ظ†ط´ط§ط، ظƒظˆط¯ ط®طµظ…</h3>
+  <label>ط§ظ„ظƒظˆط¯</label><input id="cCode" placeholder="FADY10">
+  <label>ظ†ط³ط¨ط© ط§ظ„ط®طμظ… %</label><input id="cPercent" type="number" min="1" max="90">
+  <label>ظٹط¹ظ…ظ„ ط¹ظ„ظ‰</label><select id="cGame"></select>
+  <label>طھط§ط±ظٹط® ط§ظ„ط§ظ†طھظ‡ط§ط، (ط§ط®طھظٹط§ط±ظٹ)</label><input id="cDate" type="date">
+  <button class="primary" onclick="addCoupon()">ط¥ظ†ط´ط§ط، ط§ظ„ظƒظˆط¯</button>
+  <h3>âگ ط¨ط±ظ†ط§ظ…ط¬ ظ†ظ‚ط§ط· ط§ظ„ظˆظ„ط§ط،</h3>
+  <p class="muted">طط¯ط¯ ظ‚ظˆط§ط¹ط¯ ظƒط³ط¨ ظˆط§ط³طھط¨ط¯ط§ظ„ ط§ظ„ظ†ظ‚ط§ط·. ظٹط¯ظˆظٹظ‹ط§ ط¨ط¹ط¯ طھط £ظƒظٹط¯ ط§ظ„ط¯ظپط¹ ظپظٹ ظ‡ط°ط§ ط§ظ„ظ†ظ…ظˆط°ط¬ ط§ظ„طھط¬ط±ظٹط¨ظٹ.</p>
+  <label>ظƒظ ظƒط§ظ… ط¬ظ†ظٹظ‡ ظٹط³ط§ظˆظٹ ظ†ظ‚ط·ط©طں</label><input id="earnEvery" type="number" min="1" value="10">
+  <label>ظَظ„ ظƒط§ظ… ظ†ظ‚ط·ط© طھط³ط§ظˆظٹ ظƒط§ظ… ط¬ظ†ظٹظ‡ ط®ط§ظ…طں (ظ…ط«ط§ظ„: 100 ظ†ظ‚ط·ط© = 5 ط¬ظ†ظٹظ‡)</label>
+  <div class="row"><input id="redeemPointsCount" type="number" min="1" value="100" placeholder="ط¹ط¯ط¯ ط§ظ„ظ†ظ‚ط§ط·"><input id="redeemCash" type="number" min="1" value="5" placeholder="ظ‚ظٹظ…ط© ط§ظ„ط®طμظ… ط¨ط§ظ„ط¬ظ†ظٹظ‡"></div>
+  <label>ط £ظ‚ظ„ ط±طμظٹط¯ ظ…ط³ظ…ظˆط ظظ„ط§ط³طھط¨ط¯ط§ظ„</label><input id="minRedeem" type="number" min="1" value="100">
+  <label>ط £ظ‚ط¹ط‰ ظ†ط³ط¨ط© ط®طظ… ط¨ط§ظ„ظ†ظ‚ط§ط· ظ…ظ† ط³ط¹ط± ط§ظ„ط·ظ„ط¨ %</label><input id="maxPointsPercent" type="number" min="1" max="80" value="20">
+  <button class="primary" onclick="saveLoyaltySettings()">طظپط¸ ط¥ط¹ط¯ط§ط¯ط§طھ ط§ظ„ظ†ظ‚ط§ط·</button>
+  <h3>ط¥ط¶ط§ظپط© ط £ظˆ ط®طμظ… ظ†ظ‚ط§ط· ظ„ط¹ظ…ظٹظ„</h3>
+  <label>ط±ظ‚ظ… ظˆط§طھط³ط§ط¨ ط§ظ„ط¹ظ…ظٹظ„</label><input id="pointsCustomer" inputmode="tel" placeholder="01xxxxxxxxx">
+  <label>ط¹ط¯ط¯ ط§ظ„ظ†ظ‚ط§ط· (ط§ظƒطھط¨ ط±ظ‚ظ…ظ‹ط§ ظ…ظˆط¬ط¨ظ‹ط§ ظ„ظ„ط¥ط¶ط§ظپط© ظˆط³ط§ظ„ط¨ظ‹ط§ ظ„ظ„ط®طظ…)</label><input id="pointsAdjustment" type="number" placeholder="ظ…ط«ط§ظ: 50 ط £ظˆ -20">
+  <label>ط³ط¨ط¨ ط§ظ‹طط±ظƒط©</label><input id="pointsReason" placeholder="ظ…ط«ط§ظ„: ظ…ظƒط§ظپط £ط© ط·ظ„ط¨ طھظ… طھط £ظƒظٹط¯ ط¯ظپط¹ظ‡">
+  <button class="primary" onclick="adjustCustomerPoints()">طھط³ط¬ظٹظ„ طط±ظƒط© ط§ظ„ظ†ظ‚ط§ط·</button>
+  <div id="loyaltyAdminList"></div>
+  <div id="adminList"></div>
+ </div>
+ </div>
+</section>
+</main><footer>FADY DIAMOND V16 – ظ†ظ…ظˆط°ط¬ ط £ظˆظ„ظٹ طھط¬ط±ظٹط¨ظٹ</footer>
+<script>
+const gameData=[
+['Free Fire','ًں”¥','https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600'],
+['PUBG Mobile','ًںژ¯','https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600'],
+['Blood Strike','âڑ”ï¸ڈ','https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600'],
+['Roblox','ًں§±','https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=600'],
+['eFootball','âڑ½','https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=600'],
+['FC Mobile','ًںڈ†','https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=600'],
+['Brawl Stars','âگ','https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600'],
+['Clash of Clans','ًںڈ°','https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600']];
+let items=[],coupons=[],game='',cat='ط¬ظˆط§ظ‡ط±',method='id',picked=null,discount=0;
+let loyal={earnEvery:10,redeemCount:100,redeemCash:5,minRedeem:100,maxPercent:20};
+let pointBalances=JSON.parse(localStorage.getItem('fadyPointBalances')||'{}');
+let currentPointsPhone='',pointsDiscount=0;
+const $=x=>document.getElementById(x);
+دالة init(){
+ $('games').innerHTML=gameData.map(g=>`<button class="game" onclick="openGame('${g[0]}')"><img src="${g[2]}" alt=""><b>${g[1]} ${g[0]}</b></button>`).join('');
+ $('aGame').innerHTML=gameData.map(g=>`<option>${g[0]}</option>`).join('');
+ $('cGame').innerHTML='<option value="ALL">ظƒظ„ ط§ظ„ط£ظ„ط¹ط§ط¨</option>'+gameData.map(g=>`<option>${g[0]}</option>`).join('');
+}
+دالة فتح اللعبة(g){game=g;$('gamePanel').classList.remove('hidden');$('gameName').textContent=g;let cs=g==='Free Fire'?['ط¬ظˆط§ظ‡ط±','ط¹ط¶ظˆظٹط§طھ','ط¯ط±ظˆط¨ط§طھ']:['ط¨ط§ظ‚ط§طھ'];$('cats').innerHTML=cs.map(c=>`<button class="${c===cs[0]?'active':''}" onclick="setCat('${c}',this)">${c}</button>`).join('');cat=cs[0];setMethod('id');renderItems();$('gamePanel').scrollIntoView({behavior: 'smooth'})}
+دالة setCat(c,b){cat=c;document.querySelectorAll('#cats button').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderItems()}
+دالة setMethod(m){method=m;$('idBtn').classList.toggle('active',m==='id');$('accountBtn').classList.toggle('active',m==='account');$('idFields').classList.toggle('hidden',m!=='id');$('accountSafe').classList.toggle('hidden',m!=='account');$('methodHelp').textContent=m==='id'?'معرّف اللاعب ظپظ‚ط·. ظظ† ظ†ط·ظ‹ط¨ ظƒظ‹ظ…ط© ظ…ط±ظˆط±.':'ظٹظ…ظƒظ† ظƒطھط§ط¨ط© ط§ظ„ط¨ط±ظٹط¯ ظ„ظ„طھظˆط§طظ„ ظپظ‚ط·ط› ظƒظ„ظ…ط© ظ…ط±ظˆط± ط§ظ„طط³ط§ط¨ ظ„ط§ طھظڈظƒطھط¨ ظپظٹ ط§ظ„ظ…طھط¬ط±.';renderItems()}
+function renderItems(){let list=items.filter(x=>x.game===game&&x.cat===cat&&x.method===method);$('products').innerHTML=list.length?list.map(x=>`<div class="product"><b>${x.name}</b><div class="price">${x.price} ط¬ظ†ظٹظ‡</div><button onclick="choose('${x.id}')">ط§ط®طھظٹط§ط± ط§ظ„ط¨ط§ظ‚ط©</button></div>`).join(''):'<p class="muted">ط§ظ„ظ‚ط³ظ… ظپط§ط±ط; ط§ظ„ظٹظ‹ط§. ط £ط¶ظپ ط¨ط§ظ‚ط§طھ ظ…ظ† ظ„ظˆطط© ط§ظ„ط¥ط¯ط§ط±ط©.</p>'}
+دالة اختيار(id){picked=items.find(x=>x.id===id);discount=0;pointsDiscount=0;$('chosen').textContent=picked.name+' '-'+picked.price+' ط¬ظ†ظٹظ‡';updateTotal();$('checkout').scrollIntoView({behavior:'smooth'})}
+دالة تحديث الإجمالي() { let base=picked?picked.price*(1-discount/100):0; let cap=picked?picked.price*loyalty.maxPercent/100:0; let pd=Math.min(pointsDiscount,cap,base);$('total').textContent=Math.max(0,Math.round((base-pd)*100)/100)+' ط¬ظ†ظٹظ‡'}
+دالة تطبيق القسيمة() { let code=$('couponInput').value.trim().toUpperCase();let c=coupons.find(x=>x.code===code&&x.active&&(x.game==='ALL'||x.game===game)&&(!x.date||x.date>=new Date().toISOString().slice(0,10)));if(!picked)return $('couponMsg').textContent='ط§ط®طھط§ط± ط¨ط§ظ‚ط© ط§ظ„ط£ظˆظ„.';if(!c){discount=0;$('couponMsg').textContent='ط§ظ„ظƒظˆط¯ ط;ظٹط± طµطظٹط ط £ظˆ ط؛ظٹط± ظ…طھط§ط ظ„ظ‡ط°ظ‡ ط§ظ„ظ„ط¹ط¨ط©.'}else{discount=c.percent;$('couponMsg').textContent='طھظ… طھظپط¹ظٹظ„ ط®ط¹ظ… '+discount+'%';}updateTotal()}
+دالة checkPoints(){
+ let phone=$('loyaltyPhone').value.trim();
+ إذا لم يكن هناك هاتف، فسيتم إرجاع محتوى الرسالة النصية $('pointsMsg').textContent='ط§ظƒطھط¨ ط±ظ‚ظ… ظˆط§طھط³ط§ط¨ ط£ظˆظ„ظ‹ط§.';
+ currentPointsPhone=phone;
+ let bal=Number(pointBalances[phone]||0);
+ $('pointsBalance').textContent='ط±طμظٹط¯ظƒ ط§ظ„طط§ظ„ظٹ: '+bal+' ظ†ظ‚ط·ط©';
+ $('redeemBtn').classList.toggle('hidden',bal<loyalty.minRedeem);
+ $('pointsMsg').textContent=bal>=loyalty.minRedeem?'طھظ‚ط¯ط± طھط³طھط¨ط¯ظ„ ظ†ظ‚ط§ط·ظƒ ط¨ط¹ط¯ ط§ط®طھظٹط§ط± ط§ظ„ط¨ط§ظ‚ط©.':'ط§ط¬ظ…ط¹ ظ†ظ‚ط§ط·ظ‹ط§ ط§ظƒط«ط± ظ‹ظپطھط ط§ظ‹ط§ط³طھط¨ط¯ط§ظ„.';
+}
+دالة redeemPoints(){
+ إذا لم يتم اختيار أي عنصر، فسيتم إرجاع محتوى نص رسالة النقاط ('pointsMsg').textContent='ط§ط®طھط§ط± ط¨ط§ظ‚ط© ط§ظ„ط£ظˆظ„.';
+ let phone=$('loyaltyPhone').value.trim(),bal=Number(pointBalances[phone]||0);
+ if(!phone||bal<loyalty.minRedeem)return $('pointsMsg').textContent='ط§ظ„ط±طظٹط¯ ط؛ظٹط± ظƒط§ظپظچ ط £ظˆ ط±ظ‚ظ… ط§ظ„ظ‡ط§طھظپ ط؛ظٹط± طμطظٹط.';
+ let usable=Math.floor(bal/loyalty.redeemCount)*loyalty.redeemCount;
+ pointsDiscount=(usable/loyalty.redeemCount)*loyalty.redeemCash;
+ let cap=picked.price*loyalty.maxPercent/100;
+ pointsDiscount=Math.min(pointsDiscount,cap);
+ let used=Math.ceil(pointsDiscount/loyalty.redeemCash*loyalty.redeemCount);
+ pointBalances[phone]=Math.max(0,bal-used);
+ localStorage.setItem('fadyPointBalances',JSON.stringify(pointBalances));
+ $('pointsMsg').textContent='طھظ… طھط·ط¨ظٹظ‚ ط®طμظ… '+pointsDiscount+' ط¬ظ†ظٹظ‡ طھط¬ط±ظٹط¨ظٹظ‹ط§. طھظ… ط®طμظ… '+used+' ظ†ظ‚ط·ط© ظ…ظ† ط§ظ„ط±طμظٹط¯ ط§ظ„ظ…طظ„ظٹ.';
+ $('pointsBalance').textContent='ط±طµظٹط¯ظƒ ط¨ط¹ط¯ ط§ظ„ط§ط³طھط¨ط¯ط§ظ„: '+pointBalances[phone]+' ظ†ظ‚ط·ط©';
+ $('redeemBtn').classList.add('hidden');updateTotal();
+}
+دالة saveLoyaltySettings(){
+ loyal={earnEvery:Math.max(1,Number($('earnEvery').value)||10),redeemCount:Math.max(1,Number($('redeemPointsCount').value)||100),redeemCash:Math.max(1,Number($('redeemCash').value)||5),minRedeem:Math.max(1,Number($('minRedeem').value)||100),maxPercent:Math.min(80,Math.max(1,Number($('maxPointsPercent').value)||20))};
+ تنبيه('طھظ… طظپط¸ ط¥ط¹ط¯ط§ط¯ط§طھ ط¨ط±ظ†ط§ظ…ط¬ ط§ظ„ظ†ظ‚ط§ط· ط¹ظ„ظ‰ ظ‡ط°ط§ ط§ظ„ظ…طھطμظپط.');
+}
+دالة adjustCustomerPoints(){
+ let phone=$('pointsCustomer').value.trim(),amount=Number($('pointsAdjustment').value),reason=$('pointsReason').value.trim();
+ if(!phone||!Number.isFinite(amount)||amount===0)return تنبيه('ط§ظƒطھط¨ ط±ظ‚ظ… ط§ظ‹ط¹ظ…ظٹظ‹ ظˆط¹ط¯ط¯ ط§ظ‹ظ†ظ‚ط§ط·.');
+ pointBalances[phone]=Math.max(0,Number(pointBalances[phone]||0)+amount);
+ localStorage.setItem('fadyPointBalances',JSON.stringify(pointBalances));
+ $('pointsAdjustment').value='';$('pointsReason').value='';renderLoyaltyAdmin();
+ تنبيه('طھظ… طھط¯ظٹط« ط±طظٹط¯ ط§ظ„ظ†ظ‚ط§ط· ط§ظ„طھط¬ط±ظٹط¨ظٹ.');
+}
+دالة renderLoyaltyAdmin(){
+ $('loyaltyAdminList').innerHTML='<h3>ط£ط±طµط¯ط© ط§ظ„ط¹ظ…ظ„ط§ط,</h3>'+Object.entries(pointBalances).map(([phone,balance])=>`<div class="product">${phone} â€” ${balance} ظ†ظ‚ط·ط©</div>`).join('');
+}
+function placeOrder(){if(!picked)return تنبيه('ط§ط®طھط§ط± ط¨ط§ظ‚ط© ط £ظˆظ„ظ‹ط§');if(method==='id'&&!$('playerId').value.trim())return تنبيه('ط§ظƒطھط¨ معرف اللاعب');let msg='طھظ... ط¥ظ†ط´ط§ط، ط·ظ‹ط¨ طھط¬ط±ظٹط¨ظٹ. طظ‚ظٹظ‚ظٹ.';$('orderMsg').textContent=msg;let text=`ط·ظ„ط¨ ظ…طھط¬ط± FADY DIAMOND V16%0At§ظ„ظ„ط¹ط¨ط©: ${game}%0At§ظ„ط¨ط§ظ‚ط©: ${picked.name}%0At§ظ„ط¥ط¬ظ…ط§ظ„ظٹ: ${$('total').textContent}%0APlayer ID: ${$('playerId').value}`;window.open('https://wa.me/201207132451?text='+text,'_blank')}
+دالة toggleDev(){const panel=$('devPanel');panel.classList.toggle('hidden');document.body.style.overflow=panel.classList.contains('hidden')?'':'hidden'}
+تسجيل الدخول إلى الدالة(){if($('adminPass').value==='114477'){$('admin').classList.remove('hidden');adminRender()}else تنبيه('ظƒظ„ظ…ط© ط§ظ„ظ…ط±ظˆط± ط؛ظٹط± طμطظٹطط©')}
+دالة إضافة منتج: `function addProduct(){let name=$('aName').value.trim(),price=Number($('aPrice').value);if(!name||price<=0)return alert('ط£ط¯ط®ظ„ ط§ط³ظ… ط§ظ„ط¨ط§ظ‚ط© ظˆط§ظ„ط³ط¹ط±');items.push({id:String(Date.now()),game:$('aGame').value,cat:$('aCat').value,method:$('aMethod').value,name,price});$('aName').value='';$('aPrice').value='';adminRender();if(game)renderItems()}`
+دالة إضافة قسيمة: `function addCoupon(){let code=$('cCode').value.trim().toUpperCase(),percent=Number($('cPercent').value);if(!code||percent<1||percent>90)return alert('قسيمة خصم 90% عند شراء ق ... ط§ظ„ط®طµظ…')}
+function adminRender(){renderLoyaltyAdmin();$('adminList').innerHTML='<h3>ط§ظ„ط¨ط§ظ‚ط§طھ ظˆط§ظ„ط£ظƒظˆط§ط¯</h3>'+items.map(x=>`<div class="product">${x.game} â€” ${x.name} â€” ${x.price} ط¬ظ†ظٹظ‡ <button onclick="items=items.filter(y=>y.id!=='${x.id}');adminRender();renderItems()">طط°ظپ</button></div>`).join('')+coupons.map(c=>`<div class="product">ظƒظˆط¯ ${c.code} — ${c.percent}% — ${c.game==='ALL'?'ظƒظ‹ ط§ظ‹ط£ظ‹ط¹ط§ط¨':c.game} <button onclick="c.active=!c.active;adminRender()">${c.active?'طھط¹ط·ظٹظ„':'طھظپط¹ظٹظ„'}</button></div>`).join('')}
+init();
+</script></body></html>
